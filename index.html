@@ -1,0 +1,363 @@
+<!DOCTYPE html>  
+<html lang="zh-CN">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">  
+    <title>趣味测试</title>  
+    <style>  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+          
+        html, body {  
+            width: 100%;  
+            height: 100%;  
+            overflow: hidden;  
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;  
+        }  
+          
+        .page-container {  
+            width: 100%;  
+            height: 100%;  
+            position: relative;  
+            overflow: hidden;  
+        }  
+          
+        .page {  
+            width: 100%;  
+            height: 100%;  
+            position: absolute;  
+            top: 0;  
+            left: 0;  
+            display: none;  
+            background-size: 100% 100%;  
+            background-position: center;  
+            background-repeat: no-repeat;  
+        }  
+          
+        .page.active {  
+            display: block;  
+        }  
+          
+        .option-hitarea {  
+            position: absolute;  
+            cursor: pointer;  
+            z-index: 10;  
+            -webkit-tap-highlight-color: transparent;  
+        }  
+          
+        .option-hitarea:active {  
+            opacity: 0.8;  
+        }  
+          
+        /* 题目1 选项区域 */  
+        .q1-option-a {  
+            top: 35%;  
+            left: 8%;  
+            width: 84%;  
+            height: 12%;  
+        }  
+          
+        .q1-option-b {  
+            top: 52%;  
+            left: 8%;  
+            width: 84%;  
+            height: 12%;  
+        }  
+          
+        /* 题目2 选项区域 */  
+        .q2-option-a {  
+            top: 35%;  
+            left: 8%;  
+            width: 84%;  
+            height: 12%;  
+        }  
+          
+        .q2-option-b {  
+            top: 52%;  
+            left: 8%;  
+            width: 84%;  
+            height: 12%;  
+        }  
+          
+        /* 题目3 选项区域 */  
+        .q3-option-a {  
+            top: 35%;  
+            left: 8%;  
+            width: 84%;  
+            height: 12%;  
+        }  
+          
+        .q3-option-b {  
+            top: 52%;  
+            left: 8%;  
+            width: 84%;  
+            height: 12%;  
+        }  
+          
+        /* 题目4 选项区域 */  
+        .q4-option-a {  
+            top: 35%;  
+            left: 8%;  
+            width: 84%;  
+            height: 12%;  
+        }  
+          
+        .q4-option-b {  
+            top: 52%;  
+            left: 8%;  
+            width: 84%;  
+            height: 12%;  
+        }  
+          
+        /* 返回主页按钮区域 */  
+        .back-home-btn {  
+            position: absolute;  
+            bottom: 8%;  
+            left: 25%;  
+            width: 50%;  
+            height: 7%;  
+            cursor: pointer;  
+            z-index: 10;  
+            -webkit-tap-highlight-color: transparent;  
+        }  
+          
+        .back-home-btn:active {  
+            opacity: 0.8;  
+        }  
+          
+        /* 页面切换动画 */  
+        .page {  
+            animation: fadeIn 0.3s ease-in-out;  
+        }  
+          
+        @keyframes fadeIn {  
+            from {  
+                opacity: 0;  
+                transform: translateX(20px);  
+            }  
+            to {  
+                opacity: 1;  
+                transform: translateX(0);  
+            }  
+        }  
+          
+        /* 加载状态 */  
+        .loading {  
+            position: fixed;  
+            top: 0;  
+            left: 0;  
+            width: 100%;  
+            height: 100%;  
+            background: #fff;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            z-index: 100;  
+        }  
+          
+        .loading.hidden {  
+            display: none;  
+        }  
+          
+        .loading-text {  
+            color: #666;  
+            font-size: 14px;  
+        }  
+    </style>  
+</head>  
+<body>  
+    <div class="loading" id="loading">  
+        <div class="loading-text">加载中...</div>  
+    </div>  
+  
+    <div class="page-container">  
+        <!-- 第1题 -->  
+        <div class="page active" id="q1" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be131ef266798.png')">  
+            <div class="option-hitarea q1-option-a" onclick="selectOption(1, 'A')"></div>  
+            <div class="option-hitarea q1-option-b" onclick="selectOption(1, 'B')"></div>  
+        </div>  
+          
+        <!-- 第2题 -->  
+        <div class="page" id="q2" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be13c35b412659.png')">  
+            <div class="option-hitarea q2-option-a" onclick="selectOption(2, 'A')"></div>  
+            <div class="option-hitarea q2-option-b" onclick="selectOption(2, 'B')"></div>  
+        </div>  
+          
+        <!-- 第3题 -->  
+        <div class="page" id="q3" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be1489bb141681.png')">  
+            <div class="option-hitarea q3-option-a" onclick="selectOption(3, 'A')"></div>  
+            <div class="option-hitarea q3-option-b" onclick="selectOption(3, 'B')"></div>  
+        </div>  
+          
+        <!-- 第4题 -->  
+        <div class="page" id="q4" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be1507bbf22366.png')">  
+            <div class="option-hitarea q4-option-a" onclick="selectOption(4, 'A')"></div>  
+            <div class="option-hitarea q4-option-b" onclick="selectOption(4, 'B')"></div>  
+        </div>  
+          
+        <!-- 结果页：衣柜钉子户 -->  
+        <div class="page" id="result1" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be2ea8b9617277.png')">  
+            <div class="back-home-btn" onclick="goHome()"></div>  
+        </div>  
+          
+        <!-- 结果页：价格屠夫 -->  
+        <div class="page" id="result2" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be2e2de766832.png')">  
+            <div class="back-home-btn" onclick="goHome()"></div>  
+        </div>  
+          
+        <!-- 结果页：凑单数学家 -->  
+        <div class="page" id="result3" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be2cbf1a651157.png')">  
+            <div class="back-home-btn" onclick="goHome()"></div>  
+        </div>  
+          
+        <!-- 结果页：长期主义持股人 -->  
+        <div class="page" id="result4" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be2f4727c36997.png')">  
+            <div class="back-home-btn" onclick="goHome()"></div>  
+        </div>  
+          
+        <!-- 结果页：出门即战场 -->  
+        <div class="page" id="result5" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be2c07623c9008.png')">  
+            <div class="back-home-btn" onclick="goHome()"></div>  
+        </div>  
+          
+        <!-- 结果页：付款人试用期 -->  
+        <div class="page" id="result6" style="background-image: url('https://eimg.smzdm.com/202606/12/6a2be2d672d789845.png')">  
+            <div class="back-home-btn" onclick="goHome()"></div>  
+        </div>  
+    </div>  
+  
+    <script>  
+        // 存储用户答案  
+        const answers = {};  
+          
+        // 结果映射规则（根据4道题的AB组合对应6个结果）  
+        // 按照用户提供的精确逻辑映射  
+        function calculateResult() {  
+            // 组合4道题的答案（按顺序）  
+            const combination = answers[1] + answers[2] + answers[3] + answers[4];  
+              
+            // 精确映射表  
+            const resultMap = {  
+                'AAAA': 'result1',  // 衣柜钉子户  
+                'AAAB': 'result1',  // 衣柜钉子户  
+                'AABA': 'result2',  // 价格屠夫  
+                'AABB': 'result2',  // 价格屠夫  
+                'ABAA': 'result3',  // 凑单数学家  
+                'ABAB': 'result3',  // 凑单数学家  
+                'ABBA': 'result4',  // 长期主义持股人  
+                'ABBB': 'result4',  // 长期主义持股人  
+                'BAAA': 'result5',  // 出门即战场  
+                'BAAB': 'result5',  // 出门即战场  
+                'BABA': 'result5',  // 出门即战场  
+                'BABB': 'result6',  // 付款人试用期  
+                'BBAA': 'result6',  // 付款人试用期  
+                'BBAB': 'result6',  // 付款人试用期  
+                'BBBA': 'result6',  // 付款人试用期  
+                'BBBB': 'result6'   // 付款人试用期  
+            };  
+              
+            return resultMap[combination] || 'result6';  
+        }  
+          
+        // 选择选项  
+        function selectOption(questionNum, option) {  
+            answers[questionNum] = option;  
+              
+            // 添加点击反馈  
+            event.target.style.transform = 'scale(0.98)';  
+            setTimeout(() => {  
+                event.target.style.transform = '';  
+            }, 100);  
+              
+            // 延迟切换页面，让用户看到点击效果  
+            setTimeout(() => {  
+                if (questionNum < 4) {  
+                    // 还有下一题  
+                    showPage('q' + (questionNum + 1));  
+                } else {  
+                    // 所有题目完成，计算并显示结果  
+                    const resultId = calculateResult();  
+                    showPage(resultId);  
+                }  
+            }, 200);  
+        }  
+          
+        // 显示指定页面  
+        function showPage(pageId) {  
+            // 隐藏所有页面  
+            document.querySelectorAll('.page').forEach(page => {  
+                page.classList.remove('active');  
+            });  
+              
+            // 显示目标页面  
+            document.getElementById(pageId).classList.add('active');  
+              
+            // 滚动到顶部  
+            window.scrollTo(0, 0);  
+        }  
+          
+        // 返回主页  
+        function goHome() {  
+            window.location.href = 'https://m.smzdm.com/topic/afu2cb/z32d1d';  
+        }  
+          
+        // 预加载图片  
+        function preloadImages() {  
+            const imageUrls = [  
+                'https://eimg.smzdm.com/202606/12/6a2be131ef266798.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be13c35b412659.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be1489bb141681.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be1507bbf22366.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be2ea8b9617277.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be2e2de766832.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be2cbf1a651157.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be2f4727c36997.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be2c07623c9008.png',  
+                'https://eimg.smzdm.com/202606/12/6a2be2d672d789845.png'  
+            ];  
+              
+            let loadedCount = 0;  
+            const totalImages = imageUrls.length;  
+              
+            imageUrls.forEach(url => {  
+                const img = new Image();  
+                img.onload = img.onerror = () => {  
+                    loadedCount++;  
+                    if (loadedCount >= totalImages) {  
+                        // 所有图片加载完成  
+                        document.getElementById('loading').classList.add('hidden');  
+                    }  
+                };  
+                img.src = url;  
+            });  
+              
+            // 最长等待3秒，超时也显示页面  
+            setTimeout(() => {  
+                document.getElementById('loading').classList.add('hidden');  
+            }, 3000);  
+        }  
+          
+        // 页面加载完成后开始预加载  
+        window.addEventListener('load', preloadImages);  
+          
+        // 禁止页面缩放  
+        document.addEventListener('touchstart', function(e) {  
+            if (e.touches.length > 1) {  
+                e.preventDefault();  
+            }  
+        }, { passive: false });  
+          
+        let lastTouchEnd = 0;  
+        document.addEventListener('touchend', function(e) {  
+            const now = Date.now();  
+            if (now - lastTouchEnd <= 300) {  
+                e.preventDefault();  
+            }  
+            lastTouchEnd = now;  
+        }, { passive: false });  
+    </script>  
+</body>  
+</html>  
